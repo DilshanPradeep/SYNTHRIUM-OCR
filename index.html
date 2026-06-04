@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Synthrium Invoice Scanner</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="app-container">
+        <header class="header">
+            <div class="logo-container">
+                <img src="Logo.png" alt="Synthrium Logo" class="app-logo">
+            </div>
+            <h1><span class="brand-color">Synthrium</span> Invoice Scanner</h1>
+            <p>Upload or capture an invoice to extract data using AI.</p>
+        </header>
+
+        <main class="main-content">
+            <!-- Upload and Camera Section -->
+            <section id="input-section" class="card fade-in">
+                <div class="upload-area" id="drop-zone">
+                    <div class="upload-icon">
+                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                            <polyline points="17 8 12 3 7 8"></polyline>
+                            <line x1="12" y1="3" x2="12" y2="15"></line>
+                        </svg>
+                    </div>
+                    <h2>Drag & Drop your invoice</h2>
+                    <p>or click to browse</p>
+                    <input type="file" id="file-input" accept="image/jpeg, image/png, image/jpg" hidden>
+                </div>
+                
+                <div class="divider">
+                    <span>OR</span>
+                </div>
+
+                <button id="start-camera-btn" class="btn primary-btn w-100">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+                        <circle cx="12" cy="13" r="4"></circle>
+                    </svg>
+                    Use Camera
+                </button>
+            </section>
+
+            <!-- Camera View Section -->
+            <section id="camera-section" class="hidden">
+                <div class="camera-container">
+                    <video id="video" autoplay playsinline></video>
+                    <canvas id="canvas" hidden></canvas>
+                </div>
+                <div class="camera-controls">
+                    <button id="cancel-camera-btn" aria-label="Cancel">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="18" y1="6" x2="6" y2="18"></line>
+                            <line x1="6" y1="6" x2="18" y2="18"></line>
+                        </svg>
+                    </button>
+                    <button id="capture-btn" aria-label="Capture Photo"></button>
+                    <div class="camera-spacer"></div>
+                </div>
+            </section>
+
+            <!-- Preview Section -->
+            <section id="preview-section" class="card hidden">
+                <div class="preview-container">
+                    <img id="image-preview" src="" alt="Invoice Preview">
+                </div>
+                <div class="preview-controls">
+                    <button id="process-btn" class="btn primary-btn w-100">Extract Data</button>
+                    <button id="reset-btn" class="btn secondary-btn w-100">Try Another</button>
+                </div>
+            </section>
+
+            <!-- Loading State -->
+            <div id="loading-overlay" class="loading-overlay hidden">
+                <div class="spinner"></div>
+                <p>Analyzing Invoice...</p>
+            </div>
+
+            <!-- Results Section -->
+            <section id="results-section" class="card hidden fade-in">
+                <div class="results-header">
+                    <h2>Extracted Data</h2>
+                    <button id="copy-btn" class="btn secondary-btn sm-btn">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                        </svg>
+                        Copy JSON
+                    </button>
+                </div>
+                <div class="results-grid">
+                    <div class="result-item">
+                        <label>Invoice Number</label>
+                        <p id="res-invoice_number">-</p>
+                    </div>
+                    <div class="result-item">
+                        <label>Invoice Date</label>
+                        <p id="res-invoice_date">-</p>
+                    </div>
+                    <div class="result-item">
+                        <label>Vendor Name</label>
+                        <p id="res-vendor_name">-</p>
+                    </div>
+                    <div class="result-item">
+                        <label>Customer Name</label>
+                        <p id="res-customer_name">-</p>
+                    </div>
+                    <div class="result-item">
+                        <label>Currency</label>
+                        <p id="res-currency">-</p>
+                    </div>
+                    <div class="result-item">
+                        <label>Subtotal</label>
+                        <p id="res-subtotal">-</p>
+                    </div>
+                    <div class="result-item">
+                        <label>Tax Amount</label>
+                        <p id="res-tax_amount">-</p>
+                    </div>
+                    <div class="result-item">
+                        <label>Total Amount</label>
+                        <p id="res-total_amount" class="highlight-total">-</p>
+                    </div>
+                </div>
+                <button id="new-scan-btn" class="btn primary-btn w-100 mt-20">Scan Another Invoice</button>
+            </section>
+            
+            <!-- Toast Notification -->
+            <div id="toast" class="toast hidden">Copied to clipboard!</div>
+        </main>
+    </div>
+    <script src="js/app.js"></script>
+</body>
+</html>
